@@ -172,7 +172,6 @@ Open http://localhost:3000 in your browser.
 ### Production Build
 
     npm run build
-    npm run start
 
 ## Testing and Quality Assurance
 
@@ -223,3 +222,31 @@ Full Stack Development Intern
 ## Project Status
 
 Application development, local functional testing and production build verification completed. Public deployment and final submission are pending.
+
+## Live Deployment
+
+**Live Website:** https://ngo-analytics.rf.gd/
+
+**Hosting Platform:** InfinityFree
+
+### Production Architecture
+
+- Frontend: Next.js static export
+- Backend: PHP REST APIs
+- Database: MySQL
+- Frontend and backend hosted on the same domain
+- Secure production database configuration
+- Optimized JavaScript bundles using dynamic imports
+
+### Production Testing
+
+- Dashboard navigation
+- Date-range filtering and period comparison
+- Chart drill-down and pagination
+- CSV and PDF exports
+- Mobile responsiveness
+- Loading, error and empty states
+- Database connectivity
+- Configuration directory access protection
+
+All listed production functionality tests passed during manual testing.

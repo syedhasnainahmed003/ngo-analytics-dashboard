@@ -67,22 +67,22 @@ export default function DrillDownDialog({
     }
   }
 
-  function handlePDFExport() {
-    setExportError("");
+  async function handlePDFExport() {
+  setExportError("");
 
-    try {
-      exportPDF(
-        records,
-        title,
-        filename,
-        dateRange
-      );
-    } catch (err) {
-      setExportError(
-        err.message || "PDF export failed."
-      );
-    }
+  try {
+    await exportPDF(
+      records,
+      title,
+      filename,
+      dateRange
+    );
+  } catch (err) {
+    setExportError(
+      err.message || "PDF export failed."
+    );
   }
+}
 
   function handleClose() {
     setExportError("");

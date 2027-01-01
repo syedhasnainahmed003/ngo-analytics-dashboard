@@ -107,22 +107,22 @@ export default function ReportsSection({
     }
   }
 
-  function handlePDFExport() {
-    setExportError("");
+  async function handlePDFExport() {
+  setExportError("");
 
-    try {
-      exportPDF(
-        records,
-        reportTitle,
-        filename,
-        dateRange
-      );
-    } catch (err) {
-      setExportError(
-        err.message || "PDF export failed."
-      );
-    }
+  try {
+    await exportPDF(
+      records,
+      reportTitle,
+      filename,
+      dateRange
+    );
+  } catch (err) {
+    setExportError(
+      err.message || "PDF export failed."
+    );
   }
+}
 
   return (
     <Box>

@@ -1,7 +1,3 @@
-
-import { jsPDF } from "jspdf";
-import { autoTable } from "jspdf-autotable";
-
 function formatHeader(header) {
   return header
     .replace(/_/g, " ")
@@ -10,7 +6,7 @@ function formatHeader(header) {
     );
 }
 
-export default function exportPDF(
+export default async function exportPDF(
   records,
   title = "Analytics Report",
   filename = "analytics-report",
@@ -19,6 +15,12 @@ export default function exportPDF(
   if (!Array.isArray(records) || records.length === 0) {
     throw new Error("No records available to export.");
   }
+
+  // Load PDF libraries only when required
+  const [{ jsPDF }, { autoTable }] = await Promise.all([
+    import("jspdf"),
+    import("jspdf-autotable"),
+  ]);
 
   const doc = new jsPDF({
     orientation: "landscape",
